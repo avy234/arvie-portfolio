@@ -25,9 +25,13 @@ jobs:
 
       - name: npm install, build, and test
         run: |
-          npm install
-          npm run build --if-present
-          npm run test --if-present
+          if (Test-Path package.json) {
+            npm install
+            npm run build --if-present
+            npm run test --if-present
+          } else {
+            Write-Host "No package.json found; skipping Node.js build steps."
+          }
       
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
