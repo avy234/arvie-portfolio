@@ -11,7 +11,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     permissions:
       contents: read #This is required for actions/checkout
 
@@ -21,14 +21,14 @@ jobs:
       - name: Set up Node.js version
         uses: actions/setup-node@v3
         with:
-          node-version: '24.x'
+          node-version: '22.x'
 
       - name: npm install, build, and test
         run: |
           npm install
           npm run build --if-present
           npm run test --if-present
-
+      
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
@@ -51,13 +51,13 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_15FF5AFC249042A69EEBF93B8CD2826C }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_70AD37251743475F9F60E8D8F02D222A }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_659EC379D4064E998260CB4944BB03A7 }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_E869CC257CC04EC98F7D0629C0FE47E3 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_B08D78D8268C406BA6363E640608CCE7 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_90F1854D4ABD4336871F1CF07CB33E59 }}
 
       - name: 'Deploy to Azure Web App'
-        id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
+        id: deploy-to-webapp
         with:
           app-name: 'arviemanuel-portfolio'
           slot-name: 'Production'
